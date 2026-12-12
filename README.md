@@ -76,7 +76,7 @@ For one-offs there is also `polygen.Generate(src)`, and `polygen.MustParse` for 
 
 - Compiled grammar caching (`.grm.o` files written next to the source) is not implemented: parsing is fast enough.
 - `import` directives and qualified names (`A/B`) are rejected with a clear error. The original parses them but crashes later, as none of its phases supports them.
-- Quoted strings may contain any non-ASCII byte, so UTF-8 text can be written directly. The original only accepts ASCII there and needs `\ddd` escapes (which produce Latin-1 bytes, here as there).
+- Non-ASCII bytes are accepted inside quotes and in unquoted words, so UTF-8 text such as `città` can be written directly, and `\` capitalizes UTF-8 letters too (`\ èra` gives `Èra`). The original rejects these bytes and needs `\ddd` escapes in quotes (which produce Latin-1 bytes, here as there).
 - The start symbol given with `-S` is the one that is checked (the original always checks `S`).
 - Generation fails with `ErrTooDeep` instead of overflowing the stack on grammars that never terminate.
 

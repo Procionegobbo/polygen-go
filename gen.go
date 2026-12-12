@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 )
 
 // labelSet is an immutable sorted set of active labels. Labels are few, so
@@ -189,12 +191,33 @@ func render(terms []terminal) string {
 		case termWord:
 			b.WriteString(spc)
 			w := t.word
-			if capNext && len(w) > 0 && w[0] >= 'a' && w[0] <= 'z' {
-				w = string(w[0]-'a'+'A') + w[1:]
+			if capNext {
+				w = capitalize(w)
 			}
 			b.WriteString(w)
 			capNext, spc = false, " "
 		}
 	}
 	return b.String()
+}
+
+// capitalize uppercases the first letter of w. ASCII words behave exactly
+// like OCaml's String.capitalize_ascii; as an extension, a word starting
+// with a valid UTF-8 letter (e.g. "è") is capitalized too. Other bytes,
+// like Latin-1 produced by \ddd escapes, are left alone as in the original.
+func capitalize(w string) string {
+	if w == "" {
+		return w
+	}
+	if c := w[0]; c < utf8.RuneSelf {
+		if c >= 'a' && c <= 'z' {
+			return string(c-'a'+'A') + w[1:]
+		}
+		return w
+	}
+	r, size := utf8.DecodeRuneInString(w)
+	if r == utf8.RuneError {
+		return w
+	}
+	return string(unicode.ToUpper(r)) + w[size:]
 }

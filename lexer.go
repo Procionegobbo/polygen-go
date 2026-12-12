@@ -186,9 +186,12 @@ tok:
 			return mk(tDotBra, 2, "")
 		}
 		return mk(tDot, 1, "")
-	case isLower(c) || isDigit(c) || c == '\'':
+	case isLower(c) || isDigit(c) || c == '\'' || c >= 0x80:
+		// Extension: bytes >= 0x80 are accepted in words, so that UTF-8
+		// words such as "città" can be written without quotes. The
+		// original rejects them, so no valid grammar changes meaning.
 		n := 1
-		for d := l.peekAt(n); isAlnum(d) || d == '\''; d = l.peekAt(n) {
+		for d := l.peekAt(n); isAlnum(d) || d == '\'' || d >= 0x80; d = l.peekAt(n) {
 			n++
 		}
 		word := string(l.src[start : start+n])
@@ -211,7 +214,7 @@ tok:
 			return mk(p.k, len(p.s), "")
 		}
 	}
-	return l.illegal(start, start+1, fmt.Sprintf("illegal character '%s'", ocamlEscape(string(c))))
+	return l.illegal(start, start+1, fmt.Sprintf("illegal character '%s'", ocamlEscape(string([]byte{c}))))
 }
 
 // quoteChars is the set of characters the original lexer accepts verbatim
@@ -277,7 +280,7 @@ func (l *lexer) quote() token {
 			out = append(out, c)
 			l.pos++
 		default:
-			return l.illegal(l.pos, l.pos+1, fmt.Sprintf("illegal character '%s' within quote", ocamlEscape(string(c))))
+			return l.illegal(l.pos, l.pos+1, fmt.Sprintf("illegal character '%s' within quote", ocamlEscape(string([]byte{c}))))
 		}
 	}
 }

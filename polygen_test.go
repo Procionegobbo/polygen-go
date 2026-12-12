@@ -224,3 +224,15 @@ func TestUnquote(t *testing.T) {
 		t.Error("expected an error")
 	}
 }
+
+// Extension: UTF-8 words outside quotes, with Unicode capitalization.
+func TestUTF8Words(t *testing.T) {
+	g := MustParse("g", `S ::= \ città ^ "," \ èra sautéed ; I ::= x;`)
+	s, err := g.NewGenerator().Generate("S")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := "Città, Èra sautéed"; s != want {
+		t.Errorf("got %q, want %q", s, want)
+	}
+}
