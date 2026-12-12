@@ -1,0 +1,4 @@
+(* numeric labels, latin-1 escapes, quotes *)
+S ::= Cosa.(++a|b).1 | Cosa.2 | "perch\233 no" | citt\224 ;
+Cosa ::= 1: (a: la ^ \ | b: _) mela | 2: "l'albero" ;
+I ::= ita ;

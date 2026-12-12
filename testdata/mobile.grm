@@ -1,0 +1,6 @@
+(* permutations, unfolding, deep unfolding, locks, positional atoms, scopes and repetitions *)
+S ::= {a} {b} {c} | >Thing | >> x (y | z) <Thing << | (A ::= one | two; A A) | Pos | Rep ;
+Thing ::= alpha | beta | gamma ;
+Pos ::= \ (he, she) (is, was) (happy, sad) ;
+Rep ::= (la)+ ^ "." ;
+I ::= mobile ;

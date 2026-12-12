@@ -1,0 +1,39 @@
+S ::= (\
+      Subject
+      Verb
+      ( (_)
+        | ((("very"))) )
+      Adj
+      ^
+      "!")
+      | (\
+      Subject
+      Verb
+      ( (_)
+        | ((("very"))) )
+      Adj
+      ^
+      "!")
+      | short: (\
+      "ok")
+      | short: (\
+      "ok")
+      | short: (\
+      "ok")
+      | short: (\
+      "ok")
+      | (_);
+Subject ::= ("the"
+            "cat")
+            | ("a"
+            "dog")
+            | ("Mr. Smith");
+Verb ::= ("is")
+         | ("seems");
+Adj ::= ("nice")
+        | (( ("very")
+          | ("quite") )
+        "bad");
+I ::= ("basic"
+      "grammar");
+

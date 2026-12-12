@@ -1,0 +1,26 @@
+S ::= (Noun.sg
+      Verb.sg)
+      | (Noun.pl
+      Verb.pl)
+      | (( __R ::= (Noun);
+        (__R.sg)
+        | (__R.pl) )
+      "and"
+      More.);
+Noun ::= sg: ("cat")
+         | pl: ("cats")
+         | sg: (( ("dog")
+           | ("mouse") ))
+         | pl: ((("dogs")))
+         | pl: ((("mice")));
+Verb ::= sg: ("runs")
+         | pl: ("run");
+More ::= (Color
+         Color
+         Color);
+Color := ("red")
+         | ("green")
+         | ("blue")
+         | ("yellow");
+I ::= ("labels");
+

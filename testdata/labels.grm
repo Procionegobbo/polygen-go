@@ -1,0 +1,7 @@
+(* labels, selection, multiselection and assignments *)
+S ::= Noun.sg Verb.sg | Noun.pl Verb.pl | Noun.(sg|pl) and More. ;
+Noun ::= sg: cat | pl: cats | sg: (dog | mouse) | pl: >(dogs | mice) ;
+Verb ::= sg: runs | pl: run ;
+More ::= Color Color Color ;
+Color := red | green | blue | yellow ;
+I ::= labels ;

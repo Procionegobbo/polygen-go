@@ -1,0 +1,6 @@
+(* basic features: alternatives, optionals, weights, epsilon, concat, capitalization *)
+S ::= \ Subject Verb [very] Adj ^ "!" | ++ short: \ ok | - _ ;
+Subject ::= the cat | a dog | "Mr. Smith" ;
+Verb ::= is | seems ;
+Adj ::= nice | (very | quite) bad ;
+I ::= basic grammar ;
